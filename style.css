@@ -1,0 +1,389 @@
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+	min-height: 100vh;
+	padding: 20px;
+	color: #fff;
+}
+
+.container {
+	max-width: 1400px;
+	margin: 0 auto;
+}
+
+h1 {
+	text-align: center;
+	font-size: 2.5em;
+	margin-bottom: 30px;
+	text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+	background: linear-gradient(45deg, #fff, #ffd700);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+}
+
+.main-content {
+	display: grid;
+	grid-template-columns: auto 350px;
+	gap: 30px;
+	align-items: start;
+}
+
+.game-section {
+	background: rgba(255,255,255,0.1);
+	backdrop-filter: blur(10px);
+	border-radius: 20px;
+	padding: 25px;
+	border: 1px solid rgba(255,255,255,0.2);
+}
+
+.controls {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-bottom: 20px;
+	justify-content: center;
+}
+
+.btn {
+	background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+	color: white;
+	border: none;
+	padding: 12px 20px;
+	border-radius: 25px;
+	cursor: pointer;
+	font-weight: bold;
+	font-size: 0.9em;
+	transition: all 0.3s ease;
+	box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.btn:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.btn:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+	transform: none;
+}
+
+.btn.secondary {
+	background: linear-gradient(45deg, #4ecdc4, #44a08d);
+}
+
+.btn.info {
+	background: linear-gradient(45deg, #667eea, #764ba2);
+}
+
+.game-status {
+	text-align: center;
+	font-size: 1.1em;
+	margin-bottom: 20px;
+	padding: 15px;
+	background: rgba(255,255,255,0.1);
+	border-radius: 10px;
+	min-height: 50px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.ai-thinking {
+	color: #ffd700;
+	animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.6; }
+}
+
+.chess-board {
+	width: 480px;
+	height: 480px;
+	margin: 0 auto;
+	border: 4px solid #8b4513;
+	border-radius: 8px;
+	display: grid;
+	grid-template-columns: repeat(8, 1fr);
+	box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+}
+
+.chess-cell {
+	width: 60px;
+	height: 60px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 2.5em;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	position: relative;
+}
+
+.chess-cell.white {
+	background-color: #f0d9b5;
+}
+
+.chess-cell.black {
+	background-color: #b58863;
+}
+
+.chess-cell:hover {
+	background-color: rgba(255, 255, 0, 0.3) !important;
+}
+
+.chess-cell.selected {
+	background-color: rgba(0, 255, 0, 0.4) !important;
+	box-shadow: inset 0 0 10px rgba(0, 255, 0, 0.6);
+}
+
+.chess-cell.valid-move {
+	background-color: rgba(0, 0, 255, 0.3) !important;
+}
+
+.chess-cell.valid-move::after {
+	content: '•';
+	position: absolute;
+	color: #0066ff;
+	font-size: 1.5em;
+}
+
+.chess-cell.last-move {
+	background-color: rgba(255, 255, 0, 0.4) !important;
+}
+
+.stats {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 15px;
+	margin-top: 20px;
+}
+
+.stat-card {
+	background: rgba(255,255,255,0.15);
+	border-radius: 15px;
+	padding: 20px;
+	text-align: center;
+	backdrop-filter: blur(5px);
+	border: 1px solid rgba(255,255,255,0.1);
+}
+
+.stat-number {
+	font-size: 2em;
+	font-weight: bold;
+	color: #ffd700;
+}
+
+.stat-label {
+	font-size: 0.9em;
+	margin-top: 5px;
+	opacity: 0.8;
+}
+
+.ai-panel {
+	background: rgba(255,255,255,0.1);
+	backdrop-filter: blur(10px);
+	border-radius: 20px;
+	padding: 25px;
+	border: 1px solid rgba(255,255,255,0.2);
+}
+
+.ai-panel h3 {
+	text-align: center;
+	margin-bottom: 20px;
+	font-size: 1.4em;
+	color: #ffd700;
+}
+
+.neural-network {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 20px;
+	margin-bottom: 25px;
+	min-height: 200px;
+}
+
+.layer {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+}
+
+.layer-label {
+	font-size: 0.8em;
+	text-align: center;
+	margin-bottom: 10px;
+	color: #ffd700;
+	font-weight: bold;
+}
+
+.neuron {
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: rgba(255,255,255,0.2);
+	border: 2px solid rgba(255,255,255,0.3);
+	transition: all 0.3s ease;
+}
+
+.neuron.active {
+	background: linear-gradient(45deg, #ffd700, #ffed4e);
+	box-shadow: 0 0 15px rgba(255,215,0,0.6);
+	transform: scale(1.2);
+}
+
+.brain-visualization {
+	background: rgba(255,255,255,0.05);
+	border-radius: 10px;
+	padding: 15px;
+	margin-bottom: 20px;
+}
+
+.evaluation-bar {
+	height: 20px;
+	background: linear-gradient(to right, #000, #fff);
+	border-radius: 10px;
+	margin: 10px 0;
+	position: relative;
+	overflow: hidden;
+}
+
+.eval-indicator {
+	position: absolute;
+	top: 0;
+	left: 50%;
+	width: 4px;
+	height: 100%;
+	background: #ff0000;
+	transition: all 0.3s ease;
+	transform: translateX(-50%);
+}
+
+.training-progress {
+	background: rgba(255,255,255,0.1);
+	border-radius: 10px;
+	padding: 15px;
+	margin-bottom: 15px;
+}
+
+.progress-bar {
+	height: 20px;
+	background: rgba(255,255,255,0.2);
+	border-radius: 10px;
+	overflow: hidden;
+}
+
+.progress-fill {
+	height: 100%;
+	background: linear-gradient(45deg, #4ecdc4, #44a08d);
+	width: 0%;
+	transition: width 0.3s ease;
+	border-radius: 10px;
+}
+
+.move-history {
+	max-height: 150px;
+	overflow-y: auto;
+	background: rgba(255,255,255,0.05);
+	border-radius: 8px;
+	padding: 10px;
+	font-family: monospace;
+	font-size: 0.9em;
+}
+
+.move-pair {
+	display: flex;
+	margin-bottom: 5px;
+}
+
+.move-number {
+	width: 30px;
+	color: #ffd700;
+	font-weight: bold;
+}
+
+.white-move, .black-move {
+	width: 60px;
+	margin-right: 10px;
+}
+
+@media (max-width: 1200px) {
+	.main-content {
+		grid-template-columns: 1fr;
+		gap: 20px;
+	}
+
+	.chess-board {
+		width: 400px;
+		height: 400px;
+	}
+
+	.chess-cell {
+		width: 50px;
+		height: 50px;
+		font-size: 2em;
+	}
+}
+
+@media (max-width: 600px) {
+	.chess-board {
+		width: 320px;
+		height: 320px;
+	}
+
+	.chess-cell {
+		width: 40px;
+		height: 40px;
+		font-size: 1.5em;
+	}
+
+	.controls {
+		justify-content: center;
+	}
+
+	.btn {
+		padding: 10px 15px;
+		font-size: 0.8em;
+	}
+}
+
+.difficulty-selector {
+	display: flex;
+	gap: 10px;
+	margin: 10px 0;
+	justify-content: center;
+}
+
+.difficulty-btn {
+	padding: 8px 15px;
+	background: rgba(255,255,255,0.1);
+	border: 2px solid rgba(255,255,255,0.3);
+	color: white;
+	border-radius: 15px;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+.difficulty-btn.active {
+	background: linear-gradient(45deg, #ffd700, #ffed4e);
+	color: #333;
+	border-color: #ffd700;
+}
+
+.thinking-depth {
+	text-align: center;
+	margin: 10px 0;
+	font-size: 0.9em;
+	opacity: 0.8;
+}
